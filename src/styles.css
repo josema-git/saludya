@@ -1,0 +1,169 @@
+/* Tokens del UI Kit de SaludYa (mismos de la guia de estilos de la Entrega 2). */
+:root {
+  --azul: #2D6A9F;
+  --azul-700: #245a87;
+  --turquesa: #4ECDC4;
+  --exito: #51CF66;
+  --advertencia: #FCC419;
+  --error: #FF6B6B;
+  --g-900: #212529;
+  --g-700: #495057;
+  --g-500: #868E96;
+  --g-300: #DEE2E6;
+  --g-100: #F1F3F5;
+  --blanco: #FFFFFF;
+
+  --r-input: 8px;
+  --r-card: 12px;
+  --r-cont: 16px;
+  --s-1: 4px; --s-2: 8px; --s-3: 16px; --s-4: 24px; --s-5: 32px; --s-6: 48px;
+  --sombra-card: 0 1px 3px rgba(16, 24, 40, 0.08), 0 1px 2px rgba(16, 24, 40, 0.06);
+  --sombra-modal: 0 20px 40px rgba(16, 24, 40, 0.18);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: var(--g-100);
+  color: var(--g-900);
+  line-height: 1.5;
+}
+
+h1 { font-size: 32px; }
+h2 { font-size: 24px; }
+h3 { font-size: 20px; }
+h4 { font-size: 18px; }
+small, .caption { font-size: 12px; color: var(--g-500); }
+
+.app-shell { min-height: 100vh; display: flex; flex-direction: column; }
+
+/* Barra superior */
+.topbar {
+  background: var(--azul);
+  color: var(--blanco);
+  padding: var(--s-3) var(--s-4);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.topbar .brand { display: flex; align-items: center; gap: var(--s-2); font-weight: 700; font-size: 20px; }
+.topbar .brand .dot { width: 14px; height: 14px; border-radius: 50%; background: var(--turquesa); }
+.topbar nav { display: flex; gap: var(--s-3); align-items: center; }
+.topbar nav button {
+  background: transparent; border: none; color: var(--blanco);
+  font: inherit; cursor: pointer; padding: var(--s-1) var(--s-2); border-radius: var(--r-input);
+}
+.topbar nav button:hover, .topbar nav button[aria-current="true"] { background: rgba(255,255,255,0.16); }
+
+/* Layout central */
+.container { width: 100%; max-width: 920px; margin: 0 auto; padding: var(--s-5) var(--s-4); flex: 1; }
+.auth-wrap { max-width: 420px; }
+
+.card {
+  background: var(--blanco);
+  border-radius: var(--r-card);
+  box-shadow: var(--sombra-card);
+  padding: var(--s-4);
+}
+.card + .card { margin-top: var(--s-3); }
+
+/* Formularios */
+.field { margin-bottom: var(--s-3); }
+.field label { display: block; font-size: 14px; font-weight: 500; margin-bottom: var(--s-1); }
+.field input, .field select {
+  width: 100%; padding: 10px 12px; font: inherit;
+  border: 1px solid var(--g-300); border-radius: var(--r-input); background: var(--blanco);
+}
+.field input:focus, .field select:focus { outline: 2px solid var(--azul); border-color: var(--azul); }
+.field.has-error input { border-color: var(--error); }
+.field .err { color: var(--error); font-size: 12px; margin-top: var(--s-1); }
+
+/* Botones */
+.btn {
+  font: inherit; font-weight: 600; border: none; cursor: pointer;
+  padding: 11px 18px; border-radius: var(--r-input); min-height: 44px;
+}
+.btn-primary { background: var(--azul); color: var(--blanco); }
+.btn-primary:hover { background: var(--azul-700); }
+.btn-ghost { background: transparent; color: var(--azul); }
+.btn-secondary { background: var(--g-100); color: var(--g-900); border: 1px solid var(--g-300); }
+.btn-danger { background: var(--error); color: var(--blanco); }
+.btn-block { width: 100%; }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+
+.linklike { background: none; border: none; color: var(--azul); cursor: pointer; font: inherit; text-decoration: underline; padding: 0; }
+
+/* Pills de estado */
+.pill { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+.pill-confirmada { background: rgba(81,207,102,.16); color: #2b8a3e; }
+.pill-cancelada { background: rgba(255,107,107,.16); color: #c92a2a; }
+.pill-pasada { background: var(--g-100); color: var(--g-700); }
+
+/* Grilla de opciones (especialidad, medico, hora) */
+.option-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: var(--s-3); }
+.option {
+  text-align: left; background: var(--blanco); border: 1px solid var(--g-300);
+  border-radius: var(--r-card); padding: var(--s-3); cursor: pointer; font: inherit;
+}
+.option:hover { border-color: var(--azul); }
+.option.selected { border-color: var(--azul); box-shadow: 0 0 0 2px rgba(45,106,159,.25); }
+.option .ico { font-size: 28px; }
+.option .ttl { font-weight: 600; margin-top: var(--s-1); }
+.option .sub { color: var(--g-500); font-size: 13px; }
+
+.slot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: var(--s-2); }
+.slot { padding: 10px; text-align: center; border: 1px solid var(--g-300); border-radius: var(--r-input); background: var(--blanco); cursor: pointer; font: inherit; min-height: 44px; }
+.slot:hover { border-color: var(--azul); }
+.slot.selected { background: var(--azul); color: var(--blanco); border-color: var(--azul); }
+
+/* Stepper del flujo de agendamiento */
+.steps { display: flex; gap: var(--s-2); margin-bottom: var(--s-4); flex-wrap: wrap; }
+.steps .step { font-size: 12px; color: var(--g-500); display: flex; align-items: center; gap: 6px; }
+.steps .step .num { width: 22px; height: 22px; border-radius: 50%; background: var(--g-300); color: var(--g-700); display: grid; place-items: center; font-weight: 700; }
+.steps .step.active .num { background: var(--azul); color: var(--blanco); }
+.steps .step.done .num { background: var(--exito); color: var(--blanco); }
+
+/* Resumen de confirmacion */
+.summary dt { color: var(--g-500); font-size: 13px; }
+.summary dd { margin: 0 0 var(--s-3) 0; font-weight: 600; }
+
+/* Toast / alertas */
+.toast { position: fixed; bottom: var(--s-4); left: 50%; transform: translateX(-50%); background: var(--g-900); color: var(--blanco); padding: 12px 20px; border-radius: var(--r-input); box-shadow: var(--sombra-modal); z-index: 50; }
+.toast.error { background: var(--error); }
+.toast.exito { background: #2b8a3e; }
+
+.alert { padding: 12px 14px; border-radius: var(--r-input); font-size: 14px; margin-bottom: var(--s-3); }
+.alert-error { background: rgba(255,107,107,.12); color: #c92a2a; }
+
+/* Tabs */
+.tabs { display: flex; gap: var(--s-1); border-bottom: 1px solid var(--g-300); margin-bottom: var(--s-3); }
+.tabs button { background: none; border: none; padding: 10px 14px; cursor: pointer; font: inherit; color: var(--g-500); border-bottom: 2px solid transparent; }
+.tabs button.active { color: var(--azul); border-bottom-color: var(--azul); font-weight: 600; }
+
+/* Dashboard */
+.hero-cita { background: linear-gradient(120deg, var(--azul), #3a82c0); color: var(--blanco); border-radius: var(--r-cont); padding: var(--s-4); }
+.hero-cita .label { opacity: .85; font-size: 13px; }
+.quick { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px,1fr)); gap: var(--s-3); margin-top: var(--s-4); }
+.quick button { text-align: left; }
+.quick .ico { font-size: 26px; display: block; margin-bottom: var(--s-1); }
+
+.row-between { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); }
+.muted { color: var(--g-500); }
+.mt-2 { margin-top: var(--s-3); }
+.mt-3 { margin-top: var(--s-4); }
+.empty { text-align: center; color: var(--g-500); padding: var(--s-5); }
+
+.cita-item { border: 1px solid var(--g-300); border-radius: var(--r-card); padding: var(--s-3); margin-bottom: var(--s-2); }
+.cita-item .top { display: flex; justify-content: space-between; align-items: start; gap: var(--s-2); }
+
+/* Modal */
+.backdrop { position: fixed; inset: 0; background: rgba(16,24,40,.5); display: grid; place-items: center; z-index: 40; padding: var(--s-3); }
+.modal { background: var(--blanco); border-radius: var(--r-card); padding: var(--s-4); max-width: 420px; width: 100%; box-shadow: var(--sombra-modal); }
+.modal .actions { display: flex; gap: var(--s-2); justify-content: flex-end; margin-top: var(--s-4); }
+
+footer.pie { text-align: center; color: var(--g-500); font-size: 12px; padding: var(--s-4); }
+
+@media (max-width: 520px) {
+  h1 { font-size: 26px; }
+  .container { padding: var(--s-4) var(--s-3); }
+}
